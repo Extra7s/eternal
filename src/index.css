@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'saldo-regular';
+  src: url('/fonts/saldo-regular.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'saldo-extra-light-italic';
+  src: url('/fonts/saldo-extra-light-italic.ttf') format('truetype');
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'tt-fors-regular';
+  src: url('/fonts/tt-fors-regular.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins-Light';
+  src: url('/fonts/Poppins-Light.ttf') format('truetype');
+  font-display: swap;
+}
+
+/* Tailwind v4 keeps design tokens in CSS, not a JS config.
+   Anything declared here becomes a utility: --color-primary -> text-primary / bg-primary. */
+@theme {
+  --color-primary: #f2bf6f;
+  --color-secondary: #f9e370;
+  --color-background: #040707;
+  --color-foreground: #ffffff;
+
+  --font-display: 'saldo-regular', ui-serif, Georgia, serif;
+  --font-sans: 'tt-fors-regular', 'Poppins-Light', ui-sans-serif, system-ui, sans-serif;
+}
+
+html,
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  /* The original hides horizontal overflow because several pinned layers
+     translate outside the viewport during their scroll animations. */
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+/* Lenis needs this so it can take over the scroll position. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--color-primary);
+  color: #000;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-fade-in {
+  animation: fade-in 1.4s ease-out both;
+}
+
+.font-saldo-italic {
+  font-family: 'saldo-extra-light-italic', serif;
+}
